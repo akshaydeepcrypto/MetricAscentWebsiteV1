@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MetricAscent — Never Miss a Job · Houston HVAC</title>
+<meta name="description" content="Houston HVAC companies: stop losing revenue to missed calls. Every call answered 24/7. You pay only after we prove results.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200;0,9..144,300;0,9..144,400;1,9..144,200;1,9..144,300&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+/*──────────────────────────────────────────
+  RESET & ROOT
+──────────────────────────────────────────*/
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+img{display:block;max-width:100%}
+
+:root{
+  --ink:    #0C1A28;
+  --navy:   #183566;
+  --gold:   #B8902A;
+  --glt:    #D4A840;
+  --cream:  #F6F3EE;
+  --rule:   #E2DED6;
+  --muted:  #78736A;
+  --white:  #FFFFFF;
+  --red:    #A83232;
+  --pad:    clamp(24px,6vw,80px);
+}
+
+body{
+  font-family:'DM Sans',sans-serif;
+  font-weight:300;
+  color:var(--ink);
+  background:var(--white);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+/*──────────────────────────────────────────
+  TYPOGRAPHY
+──────────────────────────────────────────*/
+.f-display{
+  font-family:'Fraunces',serif;
+  font-weight:300;
+  font-optical-sizing:auto;
+}
+.f-display-sm{font-family:'Fraunces',serif;font-weight:300;}
+
+h1{font-size:clamp(42px,6.5vw,80px);line-height:1.05;letter-spacing:-1.5px;}
+h2{font-size:clamp(30px,4vw,50px);line-height:1.1;letter-spacing:-0.5px;}
+h3{font-size:clamp(16px,1.6vw,18px);line-height:1.4;font-weight:400;}
+
+.tag{
+  display:inline-block;
+  font-size:10.5px;
+  font-weight:500;
+  letter-spacing:2.5px;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:16px;
+}
+
+.body{
+  font-size:clamp(15px,1.5vw,17px);
+  font-weight:300;
+  line-height:1.85;
+  color:var(--muted);
+}
+
+/*──────────────────────────────────────────
+  BUTTONS
+──────────────────────────────────────────*/
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-family:'DM Sans',sans-serif;
+  font-size:13.5px;
+  font-weight:500;
+  letter-spacing:0.1px;
+  padding:13px 26px;
+  border-radius:2px;
+  text-decoration:none;
+  transition:all .2s ease;
+  cursor:pointer;
+  border:none;
+}
+
+.btn-gold{
+  background:var(--gold);
+  color:var(--white);
+}
+.btn-gold:hover{background:var(--glt);transform:translateY(-1px);}
+
+.btn-ghost{
+  background:transparent;
+  color:rgba(255,255,255,.65);
+  border:1px solid rgba(255,255,255,.2);
+}
+.btn-ghost:hover{border-color:rgba(255,255,255,.45);color:var(--white);}
+
+.btn-ghost-dark{
+  background:transparent;
+  color:var(--navy);
+  border:1px solid var(--rule);
+}
+.btn-ghost-dark:hover{border-color:var(--gold);color:var(--gold);}
+
+/*──────────────────────────────────────────
+  NAV
+──────────────────────────────────────────*/
+nav{
+  position:fixed;
+  inset:0 0 auto;
+  z-index:100;
+  height:66px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 var(--pad);
+  background:rgba(12,26,40,0.97);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+
+.nav-logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  text-decoration:none;
+}
+
+/* Replace src with your actual logo path after uploading */
+.nav-logo-img{
+  height:32px;
+  width:auto;
+  display:block;
+}
+
+/* Text fallback if logo image not loaded */
+.nav-logo-text{
+  font-family:'DM Sans',sans-serif;
+  font-weight:500;
+  font-size:16.5px;
+  letter-spacing:-0.3px;
+  color:var(--white);
+}
+.nav-logo-text span{color:var(--glt);}
+
+/*──────────────────────────────────────────
+  HERO
+──────────────────────────────────────────*/
+.hero{
+  min-height:100vh;
+  background:var(--ink);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:110px var(--pad) 80px;
+  position:relative;
+  overflow:hidden;
+}
+
+/* Subtle geometric accent */
+.hero-geo{
+  position:absolute;
+  top:0;right:0;
+  width:min(600px,60vw);
+  height:100%;
+  pointer-events:none;
+  overflow:hidden;
+}
+
+.hero-geo::before{
+  content:'';
+  position:absolute;
+  top:15%;right:-80px;
+  width:480px;height:480px;
+  border:1px solid rgba(184,144,42,.08);
+  border-radius:50%;
+}
+
+.hero-geo::after{
+  content:'';
+  position:absolute;
+  top:25%;right:40px;
+  width:280px;height:280px;
+  border:1px solid rgba(184,144,42,.06);
+  border-radius:50%;
+}
+
+.hero-geo-line{
+  position:absolute;
+  top:0;left:0;
+  width:1px;
+  height:100%;
+  background:linear-gradient(to bottom,transparent,rgba(184,144,42,.12) 30%,rgba(184,144,42,.12) 70%,transparent);
+}
+
+.hero-content{position:relative;z-index:2;max-width:820px;}
+
+.hero-rule{
+  width:32px;height:2px;
+  background:var(--gold);
+  margin-bottom:24px;
+  animation:fadeUp .5s ease both;
+}
+
+.hero-eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:rgba(212,168,64,.7);
+  margin-bottom:20px;
+  animation:fadeUp .5s .04s ease both;
+}
+
+.hero-dot{
+  width:5px;height:5px;
+  background:var(--gold);
+  border-radius:50%;
+  animation:pulse 2.5s infinite;
+}
+
+@keyframes pulse{
+  0%,100%{opacity:1}
+  50%{opacity:.3}
+}
+
+.hero h1{
+  color:var(--white);
+  margin-bottom:24px;
+  animation:fadeUp .5s .1s ease both;
+}
+
+.hero h1 i{
+  font-style:italic;
+  font-family:'Fraunces',serif;
+  font-weight:200;
+  color:var(--glt);
+}
+
+.hero-sub{
+  font-size:clamp(15px,1.6vw,18px);
+  font-weight:300;
+  line-height:1.8;
+  color:rgba(255,255,255,.48);
+  max-width:520px;
+  margin-bottom:40px;
+  animation:fadeUp .5s .16s ease both;
+}
+
+.hero-sub strong{color:rgba(255,255,255,.8);font-weight:400;}
+
+.hero-actions{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap;
+  animation:fadeUp .5s .22s ease both;
+}
+
+.hero-footnote{
+  margin-top:22px;
+  font-size:12px;
+  color:rgba(255,255,255,.22);
+  animation:fadeUp .5s .28s ease both;
+}
+
+.hero-location{
+  position:absolute;
+  bottom:36px;left:var(--pad);
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:10px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.16);
+}
+.hero-location-line{width:32px;height:1px;background:rgba(255,255,255,.1);}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/*──────────────────────────────────────────
+  NUMBERS BAND
+──────────────────────────────────────────*/
+.numbers{
+  background:var(--cream);
+  padding:0 var(--pad);
+  border-bottom:1px solid var(--rule);
+}
+
+.numbers-inner{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  border-left:1px solid var(--rule);
+}
+
+.num-cell{
+  padding:48px 40px;
+  border-right:1px solid var(--rule);
+  border-bottom:1px solid var(--rule);
+  position:relative;
+}
+
+.num-cell:first-child{
+  border-top:3px solid var(--gold);
+}
+
+.num-val{
+  font-family:'Fraunces',serif;
+  font-weight:200;
+  font-size:clamp(44px,5.5vw,64px);
+  line-height:1;
+  color:var(--navy);
+  margin-bottom:10px;
+  letter-spacing:-2px;
+}
+
+.num-lbl{
+  font-size:13px;
+  font-weight:400;
+  color:var(--muted);
+  line-height:1.55;
+}
+
+.num-src{
+  font-size:10.5px;
+  color:#c5c0b8;
+  margin-top:8px;
+}
+
+/*──────────────────────────────────────────
+  PROBLEM SECTION
+──────────────────────────────────────────*/
+.problem{
+  padding:100px var(--pad);
+  background:var(--white);
+}
+
+.problem-in{
+  max-width:1100px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:80px;
+  align-items:start;
+}
+
+.problem-left h2{margin-bottom:20px;}
+
+.scenarios{
+  display:flex;
+  flex-direction:column;
+  border:1px solid var(--rule);
+  overflow:hidden;
+}
+
+.sc{
+  padding:26px 26px 26px 22px;
+  border-left:3px solid transparent;
+  border-bottom:1px solid var(--rule);
+  background:var(--white);
+  transition:border-left-color .2s,background .2s;
+}
+
+.sc:last-child{border-bottom:none;}
+.sc:hover{border-left-color:var(--gold);background:var(--cream);}
+
+.sc-t{
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:7px;
+}
+
+.sc-p{font-size:14px;line-height:1.65;color:#3a3a3a;}
+
+.sc-l{
+  margin-top:8px;
+  font-size:12.5px;
+  color:var(--red);
+  font-weight:400;
+}
+
+/* Mid-section CTA strip */
+.cta-strip{
+  background:var(--cream);
+  border-top:1px solid var(--rule);
+  border-bottom:1px solid var(--rule);
+  padding:36px var(--pad);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+  flex-wrap:wrap;
+}
+
+.cta-strip-text{
+  font-size:clamp(16px,2vw,20px);
+  font-family:'Fraunces',serif;
+  font-weight:300;
+  color:var(--ink);
+  letter-spacing:-0.3px;
+}
+
+.cta-strip-text i{font-style:italic;color:var(--navy);}
+
+/*──────────────────────────────────────────
+  WHAT WE DO — ASYMMETRIC HIERARCHY
+──────────────────────────────────────────*/
+.what{
+  background:var(--navy);
+  padding:100px var(--pad);
+}
+
+.what-in{max-width:1100px;}
+
+.what-header{margin-bottom:60px;}
+.what h2{color:var(--white);}
+.what h2 i{font-style:italic;font-family:'Fraunces',serif;font-weight:200;color:var(--glt);}
+.what .tag{color:rgba(212,168,64,.6);}
+
+/* Two primary features — full width treatment */
+.features-primary{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:1px;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.07);
+  margin-bottom:1px;
+}
+
+.feat-primary{
+  background:rgba(255,255,255,.03);
+  padding:44px 40px;
+  position:relative;
+  transition:background .25s;
+}
+
+.feat-primary:hover{background:rgba(255,255,255,.06);}
+
+.feat-primary::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;
+  width:100%;height:2px;
+  background:var(--gold);
+  opacity:.5;
+}
+
+.feat-num-lg{
+  font-family:'Fraunces',serif;
+  font-weight:200;
+  font-size:48px;
+  line-height:1;
+  color:rgba(184,144,42,.15);
+  margin-bottom:20px;
+  letter-spacing:-2px;
+}
+
+.feat-primary h3{
+  font-size:clamp(18px,2vw,22px);
+  color:var(--white);
+  font-weight:400;
+  margin-bottom:12px;
+}
+
+.feat-primary p{
+  font-size:15px;
+  line-height:1.75;
+  color:rgba(255,255,255,.45);
+}
+
+.feat-primary .wbadge{
+  display:inline-block;
+  margin-top:20px;
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  color:var(--glt);
+  border-bottom:1px solid rgba(212,168,64,.3);
+  padding-bottom:2px;
+}
+
+/* Four supporting features — compact grid */
+.features-secondary{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:1px;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.07);
+  border-top:none;
+}
+
+.feat-sec{
+  background:rgba(12,26,40,.4);
+  padding:32px 28px;
+  transition:background .2s;
+}
+
+.feat-sec:hover{background:rgba(255,255,255,.04);}
+
+.feat-n{
+  font-family:'Fraunces',serif;
+  font-weight:300;
+  font-size:11px;
+  color:rgba(184,144,42,.5);
+  margin-bottom:14px;
+  letter-spacing:1px;
+}
+
+.feat-sec h3{
+  font-size:14.5px;
+  color:var(--white);
+  font-weight:400;
+  margin-bottom:8px;
+  line-height:1.35;
+}
+
+.feat-sec p{
+  font-size:13px;
+  line-height:1.7;
+  color:rgba(255,255,255,.35);
+}
+
+/*──────────────────────────────────────────
+  HOW IT WORKS
+──────────────────────────────────────────*/
+.how{
+  padding:100px var(--pad);
+  background:var(--cream);
+}
+
+.how-in{max-width:700px;}
+.how h2{margin-bottom:8px;}
+
+.steps{
+  display:flex;
+  flex-direction:column;
+  margin-top:52px;
+}
+
+.step{
+  display:grid;
+  grid-template-columns:60px 1fr;
+  gap:28px;
+  padding:32px 0;
+  border-top:1px solid var(--rule);
+  align-items:start;
+}
+
+.step:last-child{border-bottom:1px solid var(--rule);}
+
+.step-n{
+  font-family:'Fraunces',serif;
+  font-weight:200;
+  font-size:34px;
+  color:#ddd9d2;
+  line-height:1;
+  padding-top:3px;
+}
+
+.step-body h3{
+  font-weight:500;
+  font-size:15.5px;
+  color:var(--ink);
+  margin-bottom:7px;
+}
+
+.step-body p{
+  font-size:14px;
+  line-height:1.8;
+  color:var(--muted);
+}
+
+/* CTA after HOW */
+.how-cta{
+  margin-top:52px;
+  padding:32px 36px;
+  background:var(--white);
+  border:1px solid var(--rule);
+  border-left:3px solid var(--gold);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+  flex-wrap:wrap;
+}
+
+.how-cta p{
+  font-size:15px;
+  color:var(--ink);
+  font-weight:400;
+  max-width:380px;
+  line-height:1.55;
+}
+
+.how-cta p span{
+  display:block;
+  font-size:13px;
+  color:var(--muted);
+  font-weight:300;
+  margin-top:3px;
+}
+
+/*──────────────────────────────────────────
+  PROMISE
+──────────────────────────────────────────*/
+.promise{
+  padding:100px var(--pad);
+  background:var(--white);
+}
+
+.promise-in{
+  max-width:1100px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:80px;
+  align-items:start;
+}
+
+.promise-in h2{margin-bottom:20px;}
+
+.promise-aside{
+  margin-top:28px;
+  padding:22px 26px;
+  border-left:2px solid var(--gold);
+  background:var(--cream);
+  font-size:14.5px;
+  line-height:1.8;
+  color:var(--muted);
+  font-style:italic;
+}
+
+.plist{list-style:none;}
+
+.plist li{
+  display:flex;
+  align-items:flex-start;
+  gap:16px;
+  padding:20px 0;
+  border-bottom:1px solid var(--rule);
+  font-size:14.5px;
+  line-height:1.65;
+  color:#3a3a3a;
+}
+
+.plist li:first-child{border-top:1px solid var(--rule);}
+
+.ck{
+  width:22px;height:22px;
+  border:1.5px solid var(--gold);
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  margin-top:1px;
+  color:var(--gold);
+  font-size:10px;
+  font-weight:500;
+}
+
+/*──────────────────────────────────────────
+  ABOUT (HUMAN ELEMENT)
+──────────────────────────────────────────*/
+.about{
+  background:var(--ink);
+  padding:100px var(--pad);
+  position:relative;
+  overflow:hidden;
+}
+
+.about::before{
+  content:'';
+  position:absolute;
+  bottom:-100px;right:-100px;
+  width:400px;height:400px;
+  border:1px solid rgba(184,144,42,.06);
+  border-radius:50%;
+  pointer-events:none;
+}
+
+.about-in{
+  max-width:1100px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:80px;
+  align-items:start;
+}
+
+.about .tag{color:rgba(212,168,64,.6);}
+.about h2{color:var(--white);}
+.about h2 i{font-style:italic;font-family:'Fraunces',serif;font-weight:200;color:var(--glt);}
+
+.about-body{
+  font-size:16px;
+  font-weight:300;
+  line-height:1.85;
+  color:rgba(255,255,255,.48);
+  margin-top:20px;
+}
+
+.about-body strong{color:rgba(255,255,255,.78);font-weight:400;}
+
+.about-right{padding-top:8px;}
+
+.about-cards{display:flex;flex-direction:column;gap:1px;}
+
+.about-card{
+  background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.07);
+  padding:28px 28px;
+  transition:background .2s;
+}
+
+.about-card:hover{background:rgba(255,255,255,.05);}
+
+.about-card-num{
+  font-family:'Fraunces',serif;
+  font-weight:200;
+  font-size:28px;
+  color:var(--gold);
+  line-height:1;
+  margin-bottom:8px;
+  letter-spacing:-1px;
+}
+
+.about-card h4{
+  font-size:13.5px;
+  font-weight:500;
+  color:var(--white);
+  margin-bottom:6px;
+  letter-spacing:0.1px;
+}
+
+.about-card p{
+  font-size:13px;
+  line-height:1.7;
+  color:rgba(255,255,255,.38);
+}
+
+.about-serving{
+  margin-top:32px;
+  padding:20px 24px;
+  border:1px solid rgba(184,144,42,.2);
+  background:rgba(184,144,42,.04);
+}
+
+.about-serving p{
+  font-size:12px;
+  font-weight:500;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  color:rgba(212,168,64,.65);
+  margin-bottom:6px;
+}
+
+.about-serving span{
+  font-size:14px;
+  color:rgba(255,255,255,.45);
+  line-height:1.6;
+}
+
+/*──────────────────────────────────────────
+  INTEGRATIONS
+──────────────────────────────────────────*/
+.integrations{
+  padding:52px var(--pad);
+  background:var(--cream);
+  border-top:1px solid var(--rule);
+  border-bottom:1px solid var(--rule);
+}
+
+.int-row{
+  display:flex;
+  align-items:center;
+  gap:32px;
+  flex-wrap:wrap;
+}
+
+.int-l{
+  font-size:10.5px;
+  font-weight:500;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--muted);
+  white-space:nowrap;
+  flex-shrink:0;
+}
+
+.int-divider{
+  width:1px;height:28px;
+  background:var(--rule);
+  flex-shrink:0;
+}
+
+.int-pills{display:flex;flex-wrap:wrap;gap:7px;}
+
+.ip{
+  font-size:12px;
+  font-weight:400;
+  color:var(--navy);
+  padding:7px 14px;
+  border:1px solid var(--rule);
+  border-radius:2px;
+  background:var(--white);
+  transition:border-color .2s,color .2s;
+  cursor:default;
+}
+
+.ip:hover{border-color:var(--gold);color:var(--gold);}
+
+/*──────────────────────────────────────────
+  FINAL CTA
+──────────────────────────────────────────*/
+.final-cta{
+  background:var(--ink);
+  padding:100px var(--pad);
+  position:relative;
+  overflow:hidden;
+}
+
+.final-cta::after{
+  content:'';
+  position:absolute;
+  top:-120px;right:-120px;
+  width:500px;height:500px;
+  background:radial-gradient(circle,rgba(184,144,42,.05) 0%,transparent 65%);
+  pointer-events:none;
+}
+
+.final-cta-in{
+  max-width:680px;
+  position:relative;
+  z-index:2;
+}
+
+.final-cta .tag{color:rgba(212,168,64,.55);}
+.final-cta h2{color:var(--white);margin-bottom:16px;}
+.final-cta h2 i{font-style:italic;font-family:'Fraunces',serif;font-weight:200;color:var(--glt);}
+.final-cta .body{color:rgba(255,255,255,.4);margin-bottom:36px;}
+
+.cta-row{
+  display:flex;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.cta-or{font-size:12px;color:rgba(255,255,255,.2);}
+
+.cta-tel{
+  font-size:14px;
+  color:rgba(255,255,255,.45);
+  text-decoration:none;
+  border-bottom:1px solid rgba(255,255,255,.12);
+  padding-bottom:2px;
+  transition:color .2s,border-color .2s;
+}
+
+.cta-tel:hover{color:var(--glt);border-color:var(--glt);}
+
+.final-guarantee{
+  margin-top:28px;
+  padding:18px 22px;
+  border:1px solid rgba(184,144,42,.15);
+  background:rgba(184,144,42,.03);
+  display:flex;
+  align-items:flex-start;
+  gap:14px;
+}
+
+.guarantee-icon{
+  color:var(--gold);
+  flex-shrink:0;
+  margin-top:1px;
+}
+
+.final-guarantee p{
+  font-size:13px;
+  color:rgba(255,255,255,.38);
+  line-height:1.65;
+}
+
+.final-guarantee strong{color:rgba(255,255,255,.65);font-weight:400;}
+
+/*──────────────────────────────────────────
+  FOOTER
+──────────────────────────────────────────*/
+footer{
+  background:var(--ink);
+  border-top:1px solid rgba(255,255,255,.06);
+  padding:32px var(--pad);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:16px;
+}
+
+.fl{
+  font-size:13px;
+  color:rgba(255,255,255,.22);
+  line-height:1.6;
+}
+
+.fl b{color:var(--glt);font-weight:400;}
+.fl-tag{font-size:11px;color:rgba(255,255,255,.14);display:block;margin-top:2px;letter-spacing:0.3px;}
+
+.fr{display:flex;gap:24px;align-items:center;flex-wrap:wrap;}
+
+.fr a{
+  font-size:12px;
+  color:rgba(255,255,255,.22);
+  text-decoration:none;
+  transition:color .2s;
+}
+
+.fr a:hover{color:rgba(255,255,255,.55);}
+
+/*──────────────────────────────────────────
+  SCROLL REVEAL
+──────────────────────────────────────────*/
+.reveal{
+  opacity:0;
+  transform:translateY(18px);
+  transition:opacity .7s ease,transform .7s ease;
+}
+
+.reveal.on{opacity:1;transform:translateY(0);}
+
+.reveal-delay-1{transition-delay:.08s;}
+.reveal-delay-2{transition-delay:.16s;}
+
+/*──────────────────────────────────────────
+  RESPONSIVE
+──────────────────────────────────────────*/
+@media(max-width:900px){
+  .numbers-inner{grid-template-columns:1fr;}
+  .problem-in,.promise-in,.about-in{grid-template-columns:1fr;gap:48px;}
+  .features-primary{grid-template-columns:1fr;}
+  .features-secondary{grid-template-columns:1fr 1fr;}
+  .cta-strip{flex-direction:column;align-items:flex-start;}
+  .how-cta{flex-direction:column;align-items:flex-start;}
+}
+
+@media(max-width:600px){
+  .features-secondary{grid-template-columns:1fr;}
+  .int-row{flex-direction:column;align-items:flex-start;gap:16px;}
+  .int-divider{display:none;}
+  h1{font-size:36px;letter-spacing:-0.5px;}
+  footer{flex-direction:column;align-items:flex-start;}
+}
+</style>
+</head>
+<body>
+
+<!--═══════════════════════════════════════
+  NAV
+═══════════════════════════════════════-->
+<nav>
+  <a class="nav-logo" href="#">
+    <!--
+      IMPORTANT: Replace the src below with the path to your uploaded logo file.
+      Example: src="metricascent-logo.png"
+      Upload the logo file alongside this index.html on Netlify.
+    -->
+    <img
+      class="nav-logo-img"
+      src="logo.png"
+      alt="MetricAscent"
+      onerror="this.style.display='none';document.querySelector('.nav-logo-text').style.display='block';"
+    />
+    <div class="nav-logo-text" style="display:none;">
+      <span>Metric</span>Ascent
+    </div>
+  </a>
+  <a class="btn btn-gold" href="https://cal.com/metricascent" target="_blank">
+    Book a Free Call
+  </a>
+</nav>
+
+<!--═══════════════════════════════════════
+  HERO
+═══════════════════════════════════════-->
+<section class="hero">
+  <div class="hero-geo">
+    <div class="hero-geo-line"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-rule"></div>
+    <div class="hero-eyebrow">
+      <div class="hero-dot"></div>
+      Houston HVAC · Missed Call Recovery
+    </div>
+    <h1 class="f-display">
+      Your phone is losing you<br>
+      <i>more than you know.</i>
+    </h1>
+    <p class="hero-sub">
+      Houston HVAC companies spend thousands on Google and Meta Ads to make their phones ring.
+      Then the calls go unanswered.
+      <strong>We fix that — and you pay only after we prove it.</strong>
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-gold" href="https://cal.com/metricascent" target="_blank">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Book a Free 15-Minute Call
+      </a>
+      <a class="btn btn-ghost" href="tel:+17135550100">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+        (713) 555-0100
+      </a>
+    </div>
+    <p class="hero-footnote">No cost. No commitment. No pitch. Just an honest look at what you're losing.</p>
+  </div>
+  <div class="hero-location">
+    <div class="hero-location-line"></div>
+    Serving Houston · Katy · Sugar Land · Cypress · Pearland
+  </div>
+</section>
+
+<!--═══════════════════════════════════════
+  NUMBERS
+═══════════════════════════════════════-->
+<section class="numbers reveal">
+  <div class="numbers-inner">
+    <div class="num-cell">
+      <div class="num-val">62%</div>
+      <div class="num-lbl">of inbound HVAC calls go unanswered</div>
+      <div class="num-src">US home services industry research</div>
+    </div>
+    <div class="num-cell">
+      <div class="num-val">85%</div>
+      <div class="num-lbl">of missed callers never call back</div>
+      <div class="num-src">They call your competitor instead</div>
+    </div>
+    <div class="num-cell">
+      <div class="num-val">$1,200</div>
+      <div class="num-lbl">average revenue lost per missed call</div>
+      <div class="num-src">Based on average HVAC job value</div>
+    </div>
+  </div>
+</section>
+
+<!--═══════════════════════════════════════
+  PROBLEM
+═══════════════════════════════════════-->
+<section class="problem">
+  <div class="problem-in">
+    <div class="reveal">
+      <span class="tag">The Problem</span>
+      <h2 class="f-display">You're paying for leads<br>you're not catching.</h2>
+      <p class="body" style="margin-top:18px;">
+        Your ads work. Homeowners in Houston call. But calls come in at 9pm, on weekends, while your techs are on jobs across Katy and Sugar Land. They go to voicemail. The homeowner hangs up and calls the next company on the list.
+        <br><br>
+        The money you spent to make that phone ring — gone. Every single time.
+      </p>
+    </div>
+    <div class="reveal reveal-delay-1">
+      <div class="scenarios">
+        <div class="sc">
+          <div class="sc-t">9:47 PM · Tuesday · Houston</div>
+          <p class="sc-p">AC fails during a heat wave. Homeowner calls your number. Your team has finished for the day. Four rings — voicemail.</p>
+          <p class="sc-l">He calls the next company. They answer. They book the $800 job.</p>
+        </div>
+        <div class="sc">
+          <div class="sc-t">2:15 PM · Saturday · Katy TX</div>
+          <p class="sc-p">A Google Ads lead fills your contact form. Nobody sees it until Monday morning. 42 hours of silence.</p>
+          <p class="sc-l">You paid for that lead. The revenue never came back.</p>
+        </div>
+        <div class="sc">
+          <div class="sc-t">11:30 AM · Weekday · Sugar Land</div>
+          <p class="sc-p">Your tech is under a unit. The phone rings. He can't answer. No text-back fires. No follow-up happens.</p>
+          <p class="sc-l">A $400 service call becomes $0 in revenue.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA STRIP AFTER PROBLEM -->
+<div class="cta-strip reveal">
+  <p class="cta-strip-text f-display-sm">
+    Sound familiar? <i>Let's show you exactly what this is costing you.</i>
+  </p>
+  <a class="btn btn-ghost-dark" href="https://cal.com/metricascent" target="_blank">
+    Book a Free 15-Minute Call &nbsp;→
+  </a>
+</div>
+
+<!--═══════════════════════════════════════
+  WHAT WE DO
+═══════════════════════════════════════-->
+<section class="what">
+  <div class="what-in">
+    <div class="what-header reveal">
+      <span class="tag">What We Do</span>
+      <h2 class="f-display">One system. Every call captured.<br><i>Every lead followed up.</i></h2>
+    </div>
+
+    <!-- Two primary features — larger treatment -->
+    <div class="features-primary reveal">
+      <div class="feat-primary">
+        <div class="feat-num-lg">01</div>
+        <h3>24/7 Call Answering — Every Call. No Exceptions.</h3>
+        <p>Every call to your business is answered instantly — days, nights, weekends, public holidays, heat wave emergencies. No voicemail. No missed opportunities. The phone never goes unanswered while you or your team are unavailable.</p>
+        <span class="feat-primary .wbadge" style="display:inline-block;margin-top:20px;font-size:10px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--glt);border-bottom:1px solid rgba(212,168,64,.3);padding-bottom:2px;">Always On · 24/7/365</span>
+      </div>
+      <div class="feat-primary">
+        <div class="feat-num-lg">02</div>
+        <h3>Instant Missed Call Text-Back — Within 30 Seconds.</h3>
+        <p>If a call ever slips through, your customer receives a personal text message within 30 seconds. They stay engaged with your business. They don't move on to your competitor. That window of opportunity stays open.</p>
+        <span class="feat-primary .wbadge" style="display:inline-block;margin-top:20px;font-size:10px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--glt);border-bottom:1px solid rgba(212,168,64,.3);padding-bottom:2px;">30-Second Response</span>
+      </div>
+    </div>
+
+    <!-- Four supporting features — compact -->
+    <div class="features-secondary reveal">
+      <div class="feat-sec">
+        <div class="feat-n">03</div>
+        <h3>Automatic Lead Follow-Up</h3>
+        <p>Every Google or Meta Ads lead followed up within 5 minutes. Automatically. Even at 2am.</p>
+      </div>
+      <div class="feat-sec">
+        <div class="feat-n">04</div>
+        <h3>Direct Appointment Booking</h3>
+        <p>Callers book directly into your calendar. No phone tag. Jobs secured before you wake up.</p>
+      </div>
+      <div class="feat-sec">
+        <div class="feat-n">05</div>
+        <h3>Works With Your Software</h3>
+        <p>Seamless with Jobber, ServiceTitan, HouseCallPro and more. Nothing in your workflow changes.</p>
+      </div>
+      <div class="feat-sec">
+        <div class="feat-n">06</div>
+        <h3>Monthly Recovery Report</h3>
+        <p>One clear report monthly — calls captured, revenue recovered. In dollars. No ambiguity.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--═══════════════════════════════════════
+  HOW IT WORKS
+═══════════════════════════════════════-->
+<section class="how">
+  <div class="how-in reveal">
+    <span class="tag">How It Works</span>
+    <h2 class="f-display">Live in 7 days.<br>Pay only after results.</h2>
+    <p class="body" style="margin-top:12px;">No upfront cost. No long-term contract. No risk to you.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-n">01</div>
+        <div class="step-body">
+          <h3>We agree on what results look like</h3>
+          <p>Before we build a single thing, we define a clear measurable metric together — minimum calls answered per month. You know exactly what triggers an invoice before we start. No ambiguity.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n">02</div>
+        <div class="step-body">
+          <h3>We build and go live in 7 days — at our cost</h3>
+          <p>We configure your system, integrate with your existing software — Jobber, ServiceTitan, HouseCallPro — and test every scenario. You spend nothing. You're live within one week.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n">03</div>
+        <div class="step-body">
+          <h3>We run it for 30 days and document everything</h3>
+          <p>Every call answered is timestamped and logged. Every lead followed up is recorded. You have full visibility into what's happening at any point during the month.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n">04</div>
+        <div class="step-body">
+          <h3>We show you the results — then you decide</h3>
+          <p>Day 30 — results report delivered. Calls captured. Revenue implication in dollars. Only then do we send an invoice. No results — no invoice. This applies every single month, not just the first.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA after How -->
+    <div class="how-cta">
+      <p>
+        Ready to go live in 7 days?
+        <span>No payment until we prove results. No contract. No risk.</span>
+      </p>
+      <a class="btn btn-gold" href="https://cal.com/metricascent" target="_blank">
+        Book Your Free Call
+      </a>
+    </div>
+  </div>
+</section>
+
+<!--═══════════════════════════════════════
+  PROMISE
+═══════════════════════════════════════-->
+<section class="promise">
+  <div class="promise-in">
+    <div class="reveal">
+      <span class="tag">Our Promise</span>
+      <h2 class="f-display">We earn the right to be paid before we ask for it.</h2>
+      <p class="body" style="margin-top:18px;">
+        You are giving us your time, your trust, and access to your business. That is already a significant commitment. We will not ask you to take monetary risk on top of that.
+      </p>
+      <div class="promise-aside">
+        "Every payment you make to MetricAscent will be a voluntary acknowledgment of value you have already received and verified — not a contractual obligation."
+      </div>
+    </div>
+    <div class="reveal reveal-delay-1">
+      <ul class="plist">
+        <li>
+          <span class="ck">✓</span>
+          <span>No payment of any kind before we deliver results</span>
+        </li>
+        <li>
+          <span class="ck">✓</span>
+          <span>Setup fee and every monthly retainer invoiced only <em>after</em> that month's results are delivered</span>
+        </li>
+        <li>
+          <span class="ck">✓</span>
+          <span>No results in any given month — no invoice for that month</span>
+        </li>
+        <li>
+          <span class="ck">✓</span>
+          <span>No long-term contract — month to month once we've proven ourselves</span>
+        </li>
+        <li>
+          <span class="ck">✓</span>
+          <span>If the ROI ever stops making sense, we will tell you before you do</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!--═══════════════════════════════════════
+  ABOUT — HUMAN ELEMENT
+═══════════════════════════════════════-->
+<section class="about">
+  <div class="about-in">
+    <div class="reveal">
+      <span class="tag">Who We Are</span>
+      <h2 class="f-display">A small team.<br><i>One focused problem.</i></h2>
+      <p class="about-body">
+        MetricAscent was built by operators, not marketers.
+        <br><br>
+        Over <strong>11 years building and running operations</strong> for a business grown from the ground up, we learned one lesson above everything else — the businesses that survive and grow are the ones that <strong>capture every opportunity without letting anything fall through the cracks.</strong>
+        <br><br>
+        We saw the same structural problem everywhere in home services: owners spending real money on advertising, generating real calls, then losing those calls to voicemail while they were out doing the actual work.
+        <br><br>
+        We built MetricAscent to solve exactly that. One problem. One market. Done properly.
+        <br><br>
+        <strong>When you work with us — you work directly with us.</strong> Not an account manager. Not a ticketing system. The people who built this.
+      </p>
+    </div>
+    <div class="about-right reveal reveal-delay-1">
+      <div class="about-cards">
+        <div class="about-card">
+          <div class="about-card-num">11</div>
+          <h4>Years of operational experience</h4>
+          <p>Building and running real business operations — accounts, systems, client relationships — not agency theory.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-card-num">1</div>
+          <h4>Specific problem we solve</h4>
+          <p>We don't do "AI for businesses." We recover missed call revenue for HVAC companies in Texas. Nothing else.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-card-num">$0</div>
+          <h4>You pay before seeing results</h4>
+          <p>We go first. Every time. We have never asked a client to take monetary risk before we've earned it.</p>
+        </div>
+      </div>
+      <div class="about-serving">
+        <p>Currently Serving</p>
+        <span>HVAC companies across Houston, Katy, Sugar Land, Cypress, and Pearland, TX</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--═══════════════════════════════════════
+  INTEGRATIONS
+═══════════════════════════════════════-->
+<section class="integrations reveal">
+  <div class="int-row">
+    <p class="int-l">Works with your existing software</p>
+    <div class="int-divider"></div>
+    <div class="int-pills">
+      <div class="ip">ServiceTitan</div>
+      <div class="ip">Jobber</div>
+      <div class="ip">HouseCall Pro</div>
+      <div class="ip">FieldEdge</div>
+      <div class="ip">BuildOps</div>
+      <div class="ip">ServiceTrade</div>
+      <div class="ip">Google Ads</div>
+      <div class="ip">Meta Ads</div>
+    </div>
+  </div>
+</section>
+
+<!--═══════════════════════════════════════
+  FINAL CTA
+═══════════════════════════════════════-->
+<section class="final-cta">
+  <div class="final-cta-in reveal">
+    <span class="tag">Get Started</span>
+    <h2 class="f-display">Find out what missed calls are<br><i>costing your business.</i></h2>
+    <p class="body" style="margin-top:14px;margin-bottom:36px;">
+      15 minutes. No pitch. No commitment. We'll show you exactly what your current setup is losing across Houston — and what fixing it looks like in dollars.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-gold" href="https://cal.com/metricascent" target="_blank">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Book Your Free 15-Minute Call
+      </a>
+      <span class="cta-or">or call</span>
+      <a class="cta-tel" href="tel:+17135550100">(713) 555-0100</a>
+    </div>
+    <div class="final-guarantee">
+      <div class="guarantee-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <p>
+        <strong>Zero financial risk.</strong> We set everything up at our cost. We run it for 30 days. You see the results. Only then do we send an invoice. No results — no invoice. Every month without exception.
+      </p>
+    </div>
+    <p style="margin-top:20px;font-size:12px;color:rgba(255,255,255,.16);">hello@metricascent.com &nbsp;·&nbsp; metricascent.com &nbsp;·&nbsp; Houston, TX</p>
+  </div>
+</section>
+
+<!--═══════════════════════════════════════
+  FOOTER
+═══════════════════════════════════════-->
+<footer>
+  <div class="fl">
+    <b>Metric</b>Ascent
+    <span class="fl-tag">Smarter Systems. Higher Gains. &nbsp;·&nbsp; Houston HVAC Specialists</span>
+  </div>
+  <div class="fr">
+    <a href="mailto:hello@metricascent.com">hello@metricascent.com</a>
+    <a href="tel:+17135550100">(713) 555-0100</a>
+    <a href="https://cal.com/metricascent" target="_blank">Book a Call</a>
+    <a href="#">© 2025 MetricAscent</a>
+  </div>
+</footer>
+
+<script>
+// Scroll reveal
+const io = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('on'), i * 55);
+        io.unobserve(e.target);
+      }
+    });
+  },
+  { threshold: 0.07 }
+);
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
